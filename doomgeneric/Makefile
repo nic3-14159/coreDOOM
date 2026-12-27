@@ -12,7 +12,8 @@ else
 endif
 
 
-CC=libpayload/bin/lpgcc
+CC=i386-elf-gcc
+LPCC=libpayload/bin/lpgcc
 CFLAGS+=-Os
 
 # subdirectory for objects
@@ -32,7 +33,7 @@ clean:
 
 $(OUTPUT):	$(OBJS)
 	@echo [Linking $@]
-	$(VB)$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) \
+	$(VB)$(LPCC) $(CFLAGS) $(LDFLAGS) $(OBJS) \
 	-o $(OUTPUT) $(LIBS) -Wl,-Map,$(OUTPUT).map
 	@echo [Size]
 	-$(CROSS_COMPILE)size $(OUTPUT)
@@ -44,7 +45,7 @@ $(OBJDIR):
 
 $(OBJDIR)/%.o:	%.c
 	@echo [Compiling $<]
-	$(VB)$(CC) $(CFLAGS) -c $< -o $@
+	$(VB)$(LPCC) $(CFLAGS) -c $< -o $@
 
 print:
 	@echo OBJS: $(OBJS)
