@@ -16,7 +16,6 @@
 //
 
 #include <stdio.h>
-#include "fileio.h"
 #include <string.h>
 
 #include "config.h"

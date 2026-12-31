@@ -17,7 +17,6 @@
 //
 
 #include <stdio.h>
-#include "fileio.h"
 
 #ifdef ORIGCODE
 #include "SDL2/SDL.h"
