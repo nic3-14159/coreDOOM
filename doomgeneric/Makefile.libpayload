@@ -24,7 +24,7 @@ ARCH-$(CONFIG_LP_ARCH_X86_64) := x86_64
 
 # Use the same compiler that libpayload was built with to avoid linker issues
 CC := CC="$(CC_$(ARCH-y))" $(LIBPAYLOAD_DIR)/bin/lpgcc
-CFLAGS+=-Os
+CFLAGS+=-Os -D__bool_true_false_are_defined
 
 # subdirectory for objects
 OBJDIR=build
