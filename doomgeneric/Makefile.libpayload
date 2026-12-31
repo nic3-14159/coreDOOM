@@ -12,7 +12,18 @@ else
 endif
 
 
-CC=libpayload/bin/lpgcc
+LIBPAYLOAD_DIR := libpayload
+
+include $(LIBPAYLOAD_DIR)/libpayload.config
+include $(LIBPAYLOAD_DIR)/libpayload.xcompile
+
+ARCH-$(CONFIG_LP_ARCH_ARM)    := arm
+ARCH-$(CONFIG_LP_ARCH_ARM64)  := arm64
+ARCH-$(CONFIG_LP_ARCH_X86)    := x86_32
+ARCH-$(CONFIG_LP_ARCH_X86_64) := x86_64
+
+# Use the same compiler that libpayload was built with to avoid linker issues
+CC := CC="$(CC_$(ARCH-y))" $(LIBPAYLOAD_DIR)/bin/lpgcc
 CFLAGS+=-Os
 
 # subdirectory for objects
